@@ -62,5 +62,5 @@ Testo pronto (in seconda persona, da copiare così com'è o adattare):
 
 1. Una casella al giorno — tranquilla, ci pensa il sito a tenerle chiuse quelle future 😉
 2. Aggiungila alla schermata Home (condividi → Aggiungi alla schermata Home) così la trovi sempre lì come un'app
-3. La prima volta che apri una foto/video serve un attimo di connessione, poi resta salvato tutto quello che hai già aperto
+3. La prima volta che apri una casella ti serve un attimo di connessione, poi resta salvato tutto quello che hai già aperto
 4. Aprilo sempre dallo stesso dispositivo (es. solo dal telefono): se lo apri anche da un altro, quello che hai già fatto non si sincronizza tra i due
