@@ -230,6 +230,51 @@ button {
 .piede-pagina {
   text-align: center;
   margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.link-info {
+  display: inline-block;
+  margin-top: 24px;
+  color: var(--colore-testo-secondario);
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--colore-bordo);
+  padding-bottom: 2px;
+}
+
+.vista-info {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.vista-info__titolo {
+  font-family: var(--font-script);
+  font-weight: 400;
+  color: var(--colore-primario);
+  font-size: clamp(2rem, 7vw, 2.6rem);
+  margin: 10px 0 24px;
+  text-align: center;
+}
+
+.vista-info__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vista-info__lista li {
+  background: var(--colore-sfondo-carta);
+  border: 1px solid var(--colore-bordo);
+  border-radius: var(--raggio-piccolo);
+  padding: 16px;
+  font-size: 1rem;
 }
 
 .pulsante-finale {

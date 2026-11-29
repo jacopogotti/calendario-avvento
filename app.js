@@ -206,6 +206,11 @@
     const oggi = dataEffettiva();
     const hash = window.location.hash || "#/";
 
+    if (hash === "#/info") {
+      renderizzaInfo();
+      return;
+    }
+
     if (differenzaGiorni(dataInizioCalendario(), oggi) < 0) {
       renderizzaAttesa(oggi);
       return;
@@ -237,6 +242,28 @@
     renderizzaGriglia(oggi);
   }
 
+  // --- Vista: info ("Come funziona") ---
+
+  function renderizzaInfo() {
+    fermaTimerAttesa();
+    fermaTimerGriglia();
+
+    app.innerHTML = `
+      <div class="vista-info">
+        <button class="pulsante-indietro" type="button" id="torna-alla-griglia-da-info">← Torna al calendario</button>
+        <h1 class="vista-info__titolo">Come funziona</h1>
+        <ul class="vista-info__lista">
+          <li>Una casella al giorno — niente scorciatoie, ci penso io a tenere chiuse quelle future 😉</li>
+          <li>Aggiungimi alla schermata Home (condividi → Aggiungi alla schermata Home), così mi trovi sempre qui come un'app</li>
+          <li>La prima volta che apri una foto o un video ti serve un attimo di connessione, poi resta tutto salvato</li>
+          <li>Usa sempre lo stesso dispositivo per aprirmi: se mi apri anche da un altro, i progressi (buoni riscattati, quiz risolti, bigliettini aperti) non si sincronizzano tra i due</li>
+        </ul>
+      </div>
+    `;
+
+    document.getElementById("torna-alla-griglia-da-info").addEventListener("click", () => navigaA("#/"));
+  }
+
   // --- Vista: attesa (prima del 1° dicembre) ---
 
   let idTimerAttesa = null;
@@ -252,6 +279,7 @@
         <h1 class="vista-attesa__titolo">Il calendario sta per iniziare</h1>
         <p class="vista-attesa__sottotitolo">Si apre il 1° dicembre ${CONFIG.anno}</p>
         <div class="conto-alla-rovescia" id="conto-alla-rovescia"></div>
+        <a class="link-info" href="#/info">Come funziona ⓘ</a>
       </section>
     `;
 
@@ -339,11 +367,14 @@
         ${mostraContoAllaRovescia ? `<p class="intestazione__conto" id="conto-prossima-casella"></p>` : ""}
       </header>
       <div class="griglia" role="list">${celle.join("")}</div>
-      ${
-        mostraLinkFinale
-          ? `<footer class="piede-pagina"><button class="pulsante-finale" id="vai-a-finale" type="button">Apri il messaggio finale ✦</button></footer>`
-          : ""
-      }
+      <footer class="piede-pagina">
+        ${
+          mostraLinkFinale
+            ? `<button class="pulsante-finale" id="vai-a-finale" type="button">Apri il messaggio finale ✦</button>`
+            : ""
+        }
+        <a class="link-info" href="#/info">Come funziona ⓘ</a>
+      </footer>
     `;
 
     if (mostraContoAllaRovescia) {
