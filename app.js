@@ -256,7 +256,7 @@
           <li>Una casella al giorno — niente scorciatoie, ci penso io a tenere chiuse quelle future 😉</li>
           <li>Aggiungimi alla schermata Home (condividi → Aggiungi alla schermata Home), così mi trovi sempre qui come un'app</li>
           <li>La prima volta che apri una foto o un video ti serve un attimo di connessione, poi resta tutto salvato</li>
-          <li>Usa sempre lo stesso dispositivo per aprirmi: se mi apri anche da un altro, i progressi (buoni riscattati, quiz risolti, bigliettini aperti) non si sincronizzano tra i due</li>
+          <li>Usa sempre lo stesso dispositivo per aprirmi: se mi apri anche da un altro, quello che hai già fatto non si sincronizza tra i due</li>
         </ul>
       </div>
     `;
